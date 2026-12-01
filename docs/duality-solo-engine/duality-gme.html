@@ -11,14 +11,14 @@
   :root { --hope: #a8780a; --fear: #5b2a86; --ink: #1c1a22; --rule: #cfc8da; --tint: #f3eff8; }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
-  body { font-family: Carlito, "Segoe UI", Arial, sans-serif; font-size: 7.1pt; line-height: 1.26; color: var(--ink); }
+  body { font-family: Carlito, Calibri, "Segoe UI", Arial, sans-serif; font-size: 7.1pt; line-height: 1.26; color: var(--ink); }
   .page { height: 193mm; column-count: 4; column-gap: 4mm; column-fill: auto; break-after: page; overflow: hidden; position: relative; }
   .page:last-child { break-after: auto; }
   .block { break-inside: avoid; margin: 0 0 2.2mm; }
-  h1 { font-family: Caladea, Georgia, serif; font-size: 19pt; margin: 0; letter-spacing: .3px; line-height: 1; }
+  h1 { font-family: Caladea, Cambria, Georgia, serif; font-size: 19pt; margin: 0; letter-spacing: .3px; line-height: 1; }
   h1 .h { color: var(--hope); } h1 .f { color: var(--fear); }
   .sub { font-size: 7.4pt; margin: 1mm 0 0; color: #555; }
-  h2 { font-family: Caladea, Georgia, serif; font-size: 9.4pt; margin: 0 0 .8mm; padding: .6mm 1.6mm; color: #fff; background: var(--fear); border-radius: 1mm; }
+  h2 { font-family: Caladea, Cambria, Georgia, serif; font-size: 9.4pt; margin: 0 0 .8mm; padding: .6mm 1.6mm; color: #fff; background: var(--fear); border-radius: 1mm; }
   h2.hope { background: var(--hope); }
   h2 .step { display: inline-block; min-width: 4mm; margin-right: 1mm; padding: 0 .8mm; border-radius: .8mm; background: #fff; color: var(--fear); text-align: center; }
   h2.hope .step { color: var(--hope); }
@@ -45,7 +45,7 @@
   .move b.ms { color: var(--fear); }
   .difficulty-reference { column-count: 2; column-gap: 8mm; font-size: 9pt; line-height: 1.32; }
   .difficulty-reference h1 { margin-bottom: 2mm; }
-  .difficulty-reference h3 { font-family: Caladea, Georgia, serif; font-size: 12pt; color: var(--fear); margin: 3mm 0 1.2mm; break-after: avoid; }
+  .difficulty-reference h3 { font-family: Caladea, Cambria, Georgia, serif; font-size: 12pt; color: var(--fear); margin: 3mm 0 1.2mm; break-after: avoid; }
   .difficulty-reference .block { margin-bottom: 3mm; break-inside: auto; }
   .difficulty-reference p { margin-bottom: 2mm; }
   .difficulty-reference li { margin-bottom: 1mm; }
@@ -53,7 +53,7 @@
   .difficulty-reference th, .difficulty-reference td { padding: 1mm 2mm; }
 
   .block:has(> h2:only-child) { break-after: avoid; }
-  h3.lt { font-family: Caladea, Georgia, serif; font-size: 7.8pt; margin: 0 0 .5mm; color: var(--fear); break-after: avoid; }
+  h3.lt { font-family: Caladea, Cambria, Georgia, serif; font-size: 7.8pt; margin: 0 0 .5mm; color: var(--fear); break-after: avoid; }
   .g100 { display: grid; grid-auto-flow: column; grid-template-columns: repeat(3, 1fr); column-gap: 1.4mm; margin: 0 0 1mm; padding: 0; list-style: none; font-size: 6.6pt; line-height: 1.22; }
   .g100.two { grid-template-columns: repeat(2, 1fr); }
   .g100 li { margin: 0; overflow-wrap: anywhere; }
