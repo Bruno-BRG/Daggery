@@ -13,7 +13,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { DUALITY_TABLES } from '../packages/shared/src/duality-engine';
+import { DUALITY_HIDDEN_DIFFICULTY, DUALITY_LIKELIHOODS, DUALITY_TABLES } from '../packages/shared/src/duality-engine';
 import { ADVERSARY_TYPES, FOE_RANKS, foeRankFor, ROLE_BONUS, STAT_TRAITS } from '../packages/shared/src/duality-foes';
 import { LODESTAR_GROUPS, LODESTAR_TABLES } from '../packages/shared/src/lodestar-oracles';
 import { DEBILITIES } from '../packages/shared/src/duality-momentum';
@@ -27,6 +27,10 @@ type Printed = { h: string[]; c: string[][]; n?: string[]; nonum?: boolean };
 const printed: Record<string, Printed> = {
   'iron-oracle': { h: ['Likelihood', 'Yes on', 'Chance'], nonum: true, c: [
     IRON_LIKELIHOODS.map(row => row.label), IRON_LIKELIHOODS.map(row => `${row.target}+`), IRON_LIKELIHOODS.map(row => row.chance)] },
+  'hidden-difficulty': { h: ['Action roll total', 'Likelihood', 'Yes on'], nonum: true, c: [
+    DUALITY_HIDDEN_DIFFICULTY.map(row => row.totals),
+    DUALITY_HIDDEN_DIFFICULTY.map(row => DUALITY_LIKELIHOODS.find(item => item.id === row.likelihood)!.label),
+    DUALITY_HIDDEN_DIFFICULTY.map(row => `${DUALITY_LIKELIHOODS.find(item => item.id === row.likelihood)!.target}+`)] },
   'iron-ranks': { h: ['Rank', 'Mark progress', 'Difficulty'], nonum: true, c: [
     IRON_RANKS.map(row => row.label), IRON_RANKS.map(row => row.mark), IRON_RANKS.map(row => String(row.difficulty))] },
 };

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
-  DUALITY_ENGINE_VERSION, DUALITY_LIKELIHOODS, IRON_MOVE_GROUPS, IRON_MOVES, IRON_OUTCOME_LABELS, isLodestarMove,
+  DUALITY_ENGINE_VERSION, DUALITY_HIDDEN_DIFFICULTY, DUALITY_LIKELIHOODS, IRON_MOVE_GROUPS, IRON_MOVES, IRON_OUTCOME_LABELS, isLodestarMove,
   dualityTable, hasFeature, lodestarTable, type IronMove, type IronMoveGroup, type LodestarGroup,
 } from '@daggery/shared';
 import { getActiveCampaign } from '../../campaign-context';
@@ -215,6 +215,11 @@ function moveLodestarTables(move: IronMove): string[] {
   return [...new Set(steps.flatMap(step => step.kind === 'lodestar' ? [step.table] : []))];
 }
 
+const hiddenLikelihoodLabel = (id: string) => {
+  const likelihood = DUALITY_LIKELIHOODS.find(item => item.id === id)!;
+  return `${likelihood.label} · yes on ${likelihood.target}+`;
+};
+
 function MoveDetail({ move }: { move: IronMove }) {
   const flow = MOVE_FLOWS[move.id] ?? { resolve: 'none' as const };
   const tables = moveTables(move);
@@ -230,6 +235,10 @@ function MoveDetail({ move }: { move: IronMove }) {
       <h3>Difficulty</h3>
       <table className="solo-table solo-difficulty"><tbody>
         {DIFFICULTIES.map(item => <tr key={item.value}><th scope="row">{item.value}</th><td><strong>{item.label}</strong> · {item.hint}</td></tr>)}
+      </tbody></table>
+      <p className="solo-move-uses"><strong>Or hide it:</strong> roll first, then ask the oracle “Do I succeed?” at the likelihood your total sets. Doubles still succeed; Hope or Fear comes from this roll.</p>
+      <table className="solo-table solo-difficulty" aria-label="Hidden Difficulty"><tbody>
+        {DUALITY_HIDDEN_DIFFICULTY.map(band => <tr key={band.totals}><th scope="row">{band.totals}</th><td><strong>{hiddenLikelihoodLabel(band.likelihood)}</strong></td></tr>)}
       </tbody></table>
     </section>}
 

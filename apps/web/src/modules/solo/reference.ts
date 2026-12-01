@@ -1,5 +1,5 @@
 import type { IconName } from '../../components/Icon';
-import { DUALITY_LIKELIHOODS, FOE_RANKS, IRON_RANKS } from '@daggery/shared';
+import { DUALITY_HIDDEN_DIFFICULTY, DUALITY_LIKELIHOODS, FOE_RANKS, IRON_RANKS } from '@daggery/shared';
 
 export interface RefBlock { title: string; note?: string; rows: readonly (readonly [string, string])[] }
 export interface SoloSection {
@@ -16,6 +16,16 @@ export interface SoloSection {
 const ORACLE_ROWS: readonly (readonly [string, string])[] = [
   ...DUALITY_LIKELIHOODS.map((item): readonly [string, string] => [item.label, `${item.target}+ (${item.chance})`]),
   ['Doubles', 'An extreme result or a twist: “yes, and more than you hoped” or “no, and worse.”'],
+];
+
+/** Hidden Difficulty: the action roll total picks the oracle likelihood, straight from the engine. */
+const HIDDEN_DIFFICULTY_ROWS: readonly (readonly [string, string])[] = [
+  ...DUALITY_HIDDEN_DIFFICULTY.map((band): readonly [string, string] => {
+    const likelihood = DUALITY_LIKELIHOODS.find(item => item.id === band.likelihood)!;
+    return [`Total ${band.totals}`, `${likelihood.label}: yes on ${likelihood.target}+ (${likelihood.chance}).`];
+  }),
+  ['Critical success', 'Doubles on the action roll: a success, no oracle.'],
+  ['Read it', 'Oracle yes: a success; no: a failure. The action roll’s Hope or Fear die still decides with Hope or with Fear.'],
 ];
 
 /** The ranks chart, straight from the engine's ranks so the marks and Difficulties cannot drift. */
@@ -56,6 +66,11 @@ export const SOLO_SECTIONS: readonly SoloSection[] = [
           ['3. Easy, certain or impossible', '10 if a concrete fact makes it simple; no roll if success is evident; if impossible now, change the situation first.'],
           ['Lock it in', 'Say the number and the reason before rolling; do not change it after seeing the dice. Danger is not Difficulty.'],
         ],
+      },
+      {
+        title: 'Hidden Difficulty (option)',
+        note: 'When no rule, adversary or rank gives a Difficulty, roll first and let the total set the odds. Ask the oracle: “Do I succeed?”',
+        rows: HIDDEN_DIFFICULTY_ROWS,
       },
       {
         title: 'Fear Check',

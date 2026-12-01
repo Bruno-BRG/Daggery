@@ -354,7 +354,7 @@
         <tr><td>Serious</td><td>13</td><td>Legendary</td><td>20</td></tr>
         <tr><td>Grave</td><td>15</td><td></td><td></td></tr>
       </table>
-      <p>Use a Difficulty specified by the rule, move or opposing NPC first. If none applies, use <i>Set the Difficulty</i> (page <span data-ref="Set the Difficulty"></span>): start at 13 and count established obstacles.</p>
+      <p>Use a Difficulty specified by the rule, move or opposing NPC first. If none applies, use <i>Set the Difficulty</i> (page <span data-ref="Set the Difficulty"></span>): start at 13 and count established obstacles. Or hide it: roll first and let the total set the oracle&rsquo;s odds (<i>Hidden Difficulty</i>, page <span data-ref="Hidden Difficulty"></span>).</p>
     </div>
     <div class="block">
       <h2>Hope and Momentum</h2>
@@ -383,7 +383,51 @@
 <!-- ============================================= SET THE DIFFICULTY -->
 <section class="page" data-ch="Set the Difficulty">
   <header class="band"><h1>Set the Difficulty</h1></header>
-  <div class="cols"><p>When an action calls for a roll, set the Difficulty <b>before rolling</b>. Use facts already established in the scene, not the number you hope to beat.</p><div class="block"><h3>1. Use an existing value first</h3><ol><li>If the rule or move specifies a Difficulty, use it.</li><li>If you are overcoming an adversary or NPC with a defined Difficulty, use theirs.</li><li>If the move tells you to use a challenge's rank, use that rank's Difficulty.</li></ol><p>Do not add obstacle increases to these values. Only use the procedure below when none of these sources provides the Difficulty. A nearby progress track does not automatically set every action's Difficulty; the move must call for its rank.</p></div><div class="block"><h3>2. Otherwise, start at 13</h3><p><b>13 is the default for an uncertain action.</b> You do not need to justify why it is not harder. Check for three distinct obstacles:</p><table><tr><th>Obstacle</th><th>What must already be true?</th></tr><tr><td><b>Resistance</b></td><td>A relevant safeguard or committed opposition stands in your way: a reinforced lock, guards on alert, or someone under explicit orders to refuse.</td></tr><tr><td><b>Demand</b></td><td>The result requires unusual precision, reach or personal concession: a tiny mechanism, an exceptional gap, or a request that risks someone's position.</td></tr><tr><td><b>Conditions</b></td><td>Something concretely hinders the attempt: darkness without a light, unstable footing, or a crowd preventing conversation.</td></tr></table><table><tr><th>Distinct obstacles</th><th>Difficulty</th></tr><tr><td>None</td><td><b>13</b></td></tr><tr><td>One</td><td><b>15</b></td></tr><tr><td>Two</td><td><b>18</b></td></tr><tr><td>Three</td><td><b>20</b></td></tr></table><p>Count each category at most once. Count the same fact only once, even if it could fit two categories. Ordinary uncertainty is already part of 13: a normal lock is not automatically a Resistance obstacle. Do not invent obstacles to reach a preferred number. If no established fact supports an obstacle, do not count it.</p></div><div class="block col"><h3>3. Easy, certain or impossible?</h3><ul><li><b>Difficulty 10:</b> no obstacles, and a concrete fact makes the task especially simple, but uncertainty remains.</li><li><b>No roll:</b> success is evident, or failure would change nothing.</li><li><b>Impossible right now:</b> do not roll; first change the situation.</li></ul><p>Judge the task, not the hero. Traits and Experiences already modify the roll; do not count them again when setting Difficulty. Do not also use the same fact as an obstacle increase and as disadvantage, or as both the reason for Difficulty 10 and an advantage die. Separate facts may affect the roll separately.</p></div><div class="block"><h3>Example: convincing a guard</h3><p>If the guard has a defined Difficulty, use it. Otherwise:</p><ul><li>Asking a willing person for ordinary information may need <b>no roll</b>.</li><li>Convincing an undecided person to help with a reasonable task: <b>13</b>.</li><li>Convincing a guard explicitly ordered to deny entry: Resistance, <b>15</b>.</li><li>Asking that guard to abandon their post and risk their job: Resistance + Demand, <b>18</b>.</li><li>Making that request amid a crowd that prevents conversation: all three, <b>20</b>.</li></ul></div><div class="block"><h3>Lock it before rolling</h3><p>Say the number and the reason: <b>"Difficulty 15: the guard has orders to refuse."</b> Do not change it after seeing the dice. Reassess only when the situation changes.</p><p><b>Danger is not Difficulty.</b> A simple crossing can still have a deadly fall. Danger changes the consequence of failure; it does not automatically raise the number. This is a Duality GME procedure for consistent rulings, not a guarantee that every action has the same chance of success.</p></div></div>
+  <div class="cols"><p>When an action calls for a roll, set the Difficulty <b>before rolling</b>. Use facts already established in the scene, not the number you hope to beat.</p><div class="block"><h3>1. Use an existing value first</h3><ol><li>If the rule or move specifies a Difficulty, use it.</li><li>If you are overcoming an adversary or NPC with a defined Difficulty, use theirs.</li><li>If the move tells you to use a challenge's rank, use that rank's Difficulty.</li></ol><p>Do not add obstacle increases to these values. Only use the procedure below when none of these sources provides the Difficulty. A nearby progress track does not automatically set every action's Difficulty; the move must call for its rank.</p></div><div class="block"><h3>2. Otherwise, start at 13</h3><p><b>13 is the default for an uncertain action.</b> You do not need to justify why it is not harder. Check for three distinct obstacles:</p><table><tr><th>Obstacle</th><th>What must already be true?</th></tr><tr><td><b>Resistance</b></td><td>A relevant safeguard or committed opposition stands in your way: a reinforced lock, guards on alert, or someone under explicit orders to refuse.</td></tr><tr><td><b>Demand</b></td><td>The result requires unusual precision, reach or personal concession: a tiny mechanism, an exceptional gap, or a request that risks someone's position.</td></tr><tr><td><b>Conditions</b></td><td>Something concretely hinders the attempt: darkness without a light, unstable footing, or a crowd preventing conversation.</td></tr></table><table><tr><th>Distinct obstacles</th><th>Difficulty</th></tr><tr><td>None</td><td><b>13</b></td></tr><tr><td>One</td><td><b>15</b></td></tr><tr><td>Two</td><td><b>18</b></td></tr><tr><td>Three</td><td><b>20</b></td></tr></table><p>Count each category at most once. Count the same fact only once, even if it could fit two categories. Ordinary uncertainty is already part of 13: a normal lock is not automatically a Resistance obstacle. Do not invent obstacles to reach a preferred number. If no established fact supports an obstacle, do not count it.</p></div><div class="block col"><h3>3. Easy, certain or impossible?</h3><ul><li><b>Difficulty 10:</b> no obstacles, and a concrete fact makes the task especially simple, but uncertainty remains.</li><li><b>No roll:</b> success is evident, or failure would change nothing.</li><li><b>Impossible right now:</b> do not roll; first change the situation.</li></ul><p>Judge the task, not the hero. Traits and Experiences already modify the roll; do not count them again when setting Difficulty. Do not also use the same fact as an obstacle increase and as disadvantage, or as both the reason for Difficulty 10 and an advantage die. Separate facts may affect the roll separately.</p></div><div class="block"><h3>Example: convincing a guard</h3><p>If the guard has a defined Difficulty, use it. Otherwise:</p><ul><li>Asking a willing person for ordinary information may need <b>no roll</b>.</li><li>Convincing an undecided person to help with a reasonable task: <b>13</b>.</li><li>Convincing a guard explicitly ordered to deny entry: Resistance, <b>15</b>.</li><li>Asking that guard to abandon their post and risk their job: Resistance + Demand, <b>18</b>.</li><li>Making that request amid a crowd that prevents conversation: all three, <b>20</b>.</li></ul></div><div class="block"><h3>Lock it before rolling</h3><p>Say the number and the reason: <b>"Difficulty 15: the guard has orders to refuse."</b> Do not change it after seeing the dice. Reassess only when the situation changes.</p><p><b>Danger is not Difficulty.</b> A simple crossing can still have a deadly fall. Danger changes the consequence of failure; it does not automatically raise the number. This is a Duality GME procedure for consistent rulings, not a guarantee that every action has the same chance of success.</p></div><div class="block"><h3>Rather not judge?</h3><p>Roll first and let the total set the odds: <i>Hidden Difficulty</i>, page <span data-ref="Hidden Difficulty"></span>.</p></div></div>
+</section>
+
+<!-- ============================================= HIDDEN DIFFICULTY -->
+<section class="page" data-ch="Hidden Difficulty">
+  <header class="band"><h1>Hidden Difficulty</h1></header>
+  <div class="cols">
+    <div class="block">
+      <p>Setting a Difficulty asks you to judge the task before you see the dice. <b>Hidden Difficulty</b> is an optional rule that skips the judgment: your roll sets the odds, and the oracle decides. You never learn the number, only whether you met it, so a failure keeps its mystery: was the lock simply too good?</p>
+      <p>The method adapts the skill-check converter from <i>The Solo Adventurer&rsquo;s Toolbox, Part Two</i> to the Duality Dice.</p>
+    </div>
+    <div class="block">
+      <h2>When to use it</h2>
+      <p>Only when no rule, move, adversary or rank gives a Difficulty. It replaces steps 2 and 3 of <i>Set the Difficulty</i>, never step 1: an attack still targets the adversary&rsquo;s Difficulty, and a move against a challenge still uses its rank.</p>
+      <p>Still skip the roll when success is evident, and still change the situation first when the task is impossible. Choose the method before you roll, for one action or for a whole session.</p>
+    </div>
+    <div class="block">
+      <h2>How it works</h2>
+      <ol>
+        <li>Make the action roll as usual, with your trait and any advantage, but set no Difficulty. Add an Experience now, before you ask.</li>
+        <li>If the Duality Dice match, it is a <b>critical success</b>: stop here.</li>
+        <li>Find the total on the table: it sets the likelihood.</li>
+        <li><i>Ask the Oracle</i> &ldquo;Do I succeed?&rdquo; at that likelihood. <b>Yes</b> is a success; <b>no</b> is a failure.</li>
+        <li>Read the outcome with the action roll&rsquo;s dice: <b>with Hope</b> or <b>with Fear</b>. That roll gives Hope or Fear as usual; the oracle roll gives neither.</li>
+      </ol>
+      <div data-t="hidden-difficulty"></div>
+    </div>
+    <div class="block">
+      <h2>Oracle doubles</h2>
+      <p>If the oracle&rsquo;s dice match, the outcome is extreme: a success with something extra (a clue, a quiet exit, a better position) or a failure that makes things worse. A failure with Fear still lets the world spend 1 Fear for a severe price.</p>
+    </div>
+    <div class="block">
+      <h2>Hidden Difficulty odds</h2>
+      <p>The chance of success by trait (with any modifiers), counting critical successes, beside the same roll against Difficulty 13 and 15. Hiding the Difficulty pulls the odds toward the middle: a weak trait succeeds a little more often, a strong one a little less.</p>
+      <div data-odds="hidden"></div>
+    </div>
+    <div class="aside">
+      <h4>Example: a hidden lock</h4>
+      <p>Wren works at a frost-bound lock with <i>Face Danger</i>, Finesse +1. Nothing gives a Difficulty, so she hides it. <b>Hope 7, Fear 5:</b> 13, with Hope: a 50 / 50.</p>
+      <p>She asks &ldquo;Do I succeed?&rdquo; and rolls the Duality Dice again: 8 + 9 = 17, a yes. A success with Hope, a strong hit: the lock gives and she gains a Hope. Had the oracle shown 10, the lock would have held: a miss, though the Hope is still hers.</p>
+    </div>
+    <div class="callout">
+      <p>Lock in the method, not the number. Once you have rolled, the total sets the odds; do not reroll for a likelihood you like better.</p>
+    </div>
+  </div>
 </section>
 
 <!-- ============================================= MECHANICS: PROGRESS -->
@@ -917,7 +961,7 @@
     </div>
     <div class="block">
       <h2>Choosing the likelihood</h2>
-      <p>Pick the likelihood from what your character knows, not what you hope. If the answer would be strange, it is Unlikely. If the scene points toward it, it is Likely. If you truly have no idea, it is 50 / 50. Use the extremes for things that are nearly settled but could still surprise you.</p>
+      <p>Pick the likelihood from what your character knows, not what you hope. If the answer would be strange, it is Unlikely. If the scene points toward it, it is Likely. If you truly have no idea, it is 50 / 50. Use the extremes for things that are nearly settled but could still surprise you. After an action roll with <i>Hidden Difficulty</i>, its total picks the likelihood for you.</p>
     </div>
     <div class="aside">
       <h4>Questions worth asking</h4>
@@ -1369,6 +1413,37 @@ const T = {
     "54%",
     "31%",
     "15%"
+   ]
+  ]
+ },
+ "hidden-difficulty": {
+  "h": [
+   "Action roll total",
+   "Likelihood",
+   "Yes on"
+  ],
+  "nonum": true,
+  "c": [
+   [
+    "17+",
+    "14-16",
+    "11-13",
+    "8-10",
+    "7 or less"
+   ],
+   [
+    "Almost certain",
+    "Likely",
+    "50 / 50",
+    "Unlikely",
+    "Small chance"
+   ],
+   [
+    "7+",
+    "10+",
+    "13+",
+    "16+",
+    "19+"
    ]
   ]
  },
@@ -8006,6 +8081,20 @@ for (const el of $('[data-odds="progress"]')) {
   for (let s = 0; s <= 5; s++) h += `<tr>${line(s)}${s + 6 <= 10 ? line(s + 6) : '<td></td><td></td><td></td><td></td>'}</tr>`;
   el.innerHTML = h + '</table>';
 }
+// Hidden Difficulty: the action roll total picks an oracle target from T['hidden-difficulty']; doubles always succeed.
+for (const el of $('[data-odds="hidden"]')) {
+  const H = T['hidden-difficulty'], last = H.c[0].length - 1;
+  const mins = H.c[0].map((s, i) => i === last ? -Infinity : parseInt(s, 10)), targets = H.c[2].map(s => parseInt(s, 10));
+  const pairs = []; for (let a = 1; a <= 12; a++) for (let b = 1; b <= 12; b++) pairs.push([a, b]);
+  const yes = target => pairs.filter(([a, b]) => a + b >= target).length / 144;
+  const chance = test => pairs.reduce((sum, [a, b]) => sum + (a === b ? 1 : test(a + b)), 0) / 144;
+  let h = '<table><tr><th class="n">Trait</th><th>Hidden</th><th>vs 13</th><th>vs 15</th></tr>';
+  for (let trait = -1; trait <= 4; trait++) {
+    const hidden = chance(total => yes(targets[mins.findIndex(min => total + trait >= min)]));
+    h += `<tr><td class="n">${trait > 0 ? '+' + trait : trait}</td><td><b>${pct(hidden)}</b></td><td>${pct(chance(total => total + trait >= 13 ? 1 : 0))}</td><td>${pct(chance(total => total + trait >= 15 ? 1 : 0))}</td></tr>`;
+  }
+  el.innerHTML = h + '</table>';
+}
 for (const el of $('[data-odds="fear"]')) {
   let h = '<table><tr>' + '<th class="n">Fear</th><th>Passes</th>'.repeat(4) + '</tr>';
   for (let r = 0; r < 3; r++) h += '<tr>' + [0, 1, 2, 3].map(c => { const f = c * 3 + r + 1; return `<td class="n">${f}</td><td>${pct(f / 12)}</td>`; }).join('') + '</tr>';
@@ -8059,8 +8148,8 @@ for (const el of $('[data-index]')) {
 document.body.dataset.overflow = pages.flatMap((page, index) => $('.cols', page).flatMap(cols => {
   const box = cols.getBoundingClientRect();
   return $('.block, .callout, .aside, .keep', cols).filter(block => {
-    const r = block.getBoundingClientRect();
-    return r.width > 0 && (r.left >= box.right - 1 || r.right > box.right + 2 || r.bottom > box.bottom + 1);
+    // Every fragment counts: a block that starts in the second column can still spill into a third.
+    return [...block.getClientRects()].some(r => r.width > 0 && (r.left >= box.right - 1 || r.right > box.right + 2 || r.bottom > box.bottom + 1));
   }).map(block => `page ${index + 1}: ${block.querySelector('h2, h3, h4, .tname')?.textContent ?? block.textContent.slice(0, 40)}`);
 })).join('; ');
 </script>

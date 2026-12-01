@@ -10,8 +10,8 @@ const read = (path: string) => readFileSync(new URL(path, root), 'utf8');
 test('every table used by the full GME manual exists in the sole engine', () => {
   const manual = read('docs/duality-solo-engine/duality-gme-manual.html');
   const tableIds = new Set(DUALITY_TABLES.map(table => table.id));
-  // These charts are generated from ranks, likelihoods, foes, debilities and stats, not d12 tables.
-  for (const id of ['iron-ranks', 'iron-oracle', 'iron-foes', 'iron-foes-short', 'iron-foe-tiers', 'iron-stats', 'iron-debilities']) tableIds.add(id);
+  // These charts are generated from ranks, likelihoods, Hidden Difficulty, foes, debilities and stats, not d12 tables.
+  for (const id of ['iron-ranks', 'iron-oracle', 'iron-foes', 'iron-foes-short', 'iron-foe-tiers', 'iron-stats', 'iron-debilities', 'hidden-difficulty']) tableIds.add(id);
   const manualIds = new Set([...manual.matchAll(/data-t="([^"]+)"/g)].map(match => match[1]!));
   for (const id of manualIds) assert.ok(tableIds.has(id), `Missing manual table: ${id}`);
   for (const table of DUALITY_TABLES) assert.ok(manualIds.has(table.id), `Table outside the GME manual: ${table.id}`);

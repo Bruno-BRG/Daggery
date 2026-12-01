@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
-  adversaryTypeName, DUALITY_TABLE_GROUPS, DUALITY_TABLES, fearCheck, readDualityMeaning, readDualityTable,
+  adversaryTypeName, DUALITY_HIDDEN_DIFFICULTY, DUALITY_LIKELIHOODS, DUALITY_TABLE_GROUPS, DUALITY_TABLES, fearCheck,
+  hiddenDifficultyLikelihood, readDualityMeaning, readDualityTable,
   resolveFearSpend,
 } from './duality-engine';
 
@@ -52,5 +53,25 @@ describe('Adversary tables', () => {
     for (const id of ['soft-move', 'hard-move', 'scene-complication', 'altered-scene', 'event-focus'])
       expect(DUALITY_TABLES.some(table => table.id === id)).toBe(false);
     expect(DUALITY_TABLES.every(item => DUALITY_TABLE_GROUPS.some(group => group.id === item.group))).toBe(true);
+  });
+});
+
+describe('Hidden Difficulty', () => {
+  it('turns an action roll total into an oracle likelihood', () => {
+    expect(hiddenDifficultyLikelihood(24).id).toBe('near-certain');
+    expect(hiddenDifficultyLikelihood(17).id).toBe('near-certain');
+    expect(hiddenDifficultyLikelihood(16).id).toBe('likely');
+    expect(hiddenDifficultyLikelihood(14).id).toBe('likely');
+    expect(hiddenDifficultyLikelihood(13).id).toBe('even');
+    expect(hiddenDifficultyLikelihood(11).id).toBe('even');
+    expect(hiddenDifficultyLikelihood(10).id).toBe('unlikely');
+    expect(hiddenDifficultyLikelihood(8).id).toBe('unlikely');
+    expect(hiddenDifficultyLikelihood(7).id).toBe('long-shot');
+    expect(hiddenDifficultyLikelihood(-3).id).toBe('long-shot');
+    expect(() => hiddenDifficultyLikelihood(Number.NaN)).toThrow();
+  });
+
+  it('uses every likelihood once, from the most likely down', () => {
+    expect(DUALITY_HIDDEN_DIFFICULTY.map(band => band.likelihood)).toEqual(DUALITY_LIKELIHOODS.map(item => item.id));
   });
 });

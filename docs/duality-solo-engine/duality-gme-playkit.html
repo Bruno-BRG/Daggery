@@ -154,10 +154,10 @@
     <tr><td>Two</td><td><b>18</b></td></tr>
     <tr><td>Resistance + Demand + Conditions</td><td><b>20</b></td></tr>
   </table>
-  <p style="margin-top:.8mm">Say it before you roll; don't change it after.</p>
+  <p style="margin-top:.8mm">Say it before you roll; don't change it after. <b>Or hide it:</b> roll, then ask &ldquo;Do I succeed?&rdquo; at your total&rsquo;s likelihood (17+ Almost certain, 14+ Likely, 11+ 50/50, 8+ Unlikely, less Small chance).</p>
 </div>
 <div class="block">
-<h2 class="hope">Ask the Oracle</h2>
+  <h2 class="hope">Ask the Oracle</h2>
   <p>Pick a likelihood, roll the Duality Dice. Yes on the total shown. Doubles: extreme answer or twist. Open questions: roll <b>Meaning</b> (page 6).</p>
   <div data-t="iron-oracle"></div>
 </div>
@@ -365,6 +365,37 @@ const T = {
     "54%",
     "31%",
     "15%"
+   ]
+  ]
+ },
+ "hidden-difficulty": {
+  "h": [
+   "Action roll total",
+   "Likelihood",
+   "Yes on"
+  ],
+  "nonum": true,
+  "c": [
+   [
+    "17+",
+    "14-16",
+    "11-13",
+    "8-10",
+    "7 or less"
+   ],
+   [
+    "Almost certain",
+    "Likely",
+    "50 / 50",
+    "Unlikely",
+    "Small chance"
+   ],
+   [
+    "7+",
+    "10+",
+    "13+",
+    "16+",
+    "19+"
    ]
   ]
  },
@@ -6915,8 +6946,8 @@ for (const el of document.querySelectorAll("[data-fill]")) {
 document.body.dataset.overflow = [...document.querySelectorAll(".page")].flatMap((page, index) => {
   const box = page.getBoundingClientRect(), foot = page.querySelector(".pagefoot")?.getBoundingClientRect().top ?? box.bottom;
   return [...page.querySelectorAll(".block")].filter(block => {
-    const b = block.getBoundingClientRect();
-    return b.left >= box.right - 1 || b.bottom > foot + 0.5;
+    // Every fragment counts: a block can start in the last column and spill past it.
+    return [...block.getClientRects()].some(b => b.width > 0 && (b.left >= box.right - 1 || b.bottom > foot + 0.5));
   }).map(block => `page ${index + 1}: ${block.querySelector("h2")?.textContent ?? block.querySelector("[data-t]")?.dataset.t ?? block.querySelector(".nm")?.textContent ?? "block"}`);
 }).join("; ");
 </script>

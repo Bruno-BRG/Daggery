@@ -35,6 +35,28 @@ export const DUALITY_LIKELIHOODS = [
 ] as const;
 export type DualityLikelihoodId = (typeof DUALITY_LIKELIHOODS)[number]['id'];
 
+/**
+ * Hidden Difficulty: make the action roll with no Difficulty set, then read its total here as the
+ * likelihood of a yes to "Do I succeed?". From the skill-check converter in The Solo Adventurer's
+ * Toolbox 2 (p. 13), rescaled to the Duality Dice. The cutoffs keep a trait +1 or +2 hero within a
+ * point or two of their odds against Difficulty 13; a critical success skips the oracle.
+ * Ordered from the highest total down; `min` is the lowest total in the band.
+ */
+export const DUALITY_HIDDEN_DIFFICULTY: readonly { min: number; totals: string; likelihood: DualityLikelihoodId }[] = [
+  { min: 17, totals: '17+', likelihood: 'near-certain' },
+  { min: 14, totals: '14-16', likelihood: 'likely' },
+  { min: 11, totals: '11-13', likelihood: 'even' },
+  { min: 8, totals: '8-10', likelihood: 'unlikely' },
+  { min: -Infinity, totals: '7 or less', likelihood: 'long-shot' },
+];
+
+/** The oracle likelihood an action roll total sets under Hidden Difficulty. */
+export function hiddenDifficultyLikelihood(total: number): (typeof DUALITY_LIKELIHOODS)[number] {
+  if (!Number.isFinite(total)) throw new Error('The total must be a number');
+  const band = DUALITY_HIDDEN_DIFFICULTY.find(item => total >= item.min)!;
+  return DUALITY_LIKELIHOODS.find(item => item.id === band.likelihood)!;
+}
+
 // ----------------------------------------------------------------------- tables
 
 /** Table groups, in the order you reach for them during play. */
